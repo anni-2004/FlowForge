@@ -1,6 +1,11 @@
 import os
 from dataclasses import dataclass, field
 
+from dotenv import load_dotenv
+
+# Does not override variables already set in the real environment.
+load_dotenv()
+
 
 def _read_env(name: str) -> str | None:
     value = os.environ.get(name)
@@ -17,6 +22,13 @@ class Settings:
     app_name: str
     database_url: str | None = field(repr=False)
     redis_url: str | None = field(repr=False)
+
+    def require_database_url(self) -> str:
+        if self.database_url is None:
+            raise RuntimeError(
+                "DATABASE_URL is not set; copy .env.example to .env and fill it in"
+            )
+        return self.database_url
 
     @classmethod
     def from_env(cls) -> "Settings":

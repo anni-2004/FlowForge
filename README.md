@@ -11,5 +11,10 @@ Configuration is read from environment variables: `APP_NAME` defaults to
 `FlowForge`; `DATABASE_URL` and `REDIS_URL` are optional until their services
 are integrated. Set values must not be blank. Do not commit credentials.
 
+Local PostgreSQL setup (same on every machine): install PostgreSQL, run
+`psql -U postgres -v pw="'YourDevPassword'" -f scripts\db_setup.sql` to create the
+`flowforge` role and database (safe to re-run), then copy `.env.example` to `.env`
+and replace `CHANGE_ME` with that password.
+
 `GET /health` returns `{"status": "ok"}` as a liveness check; it does not
 check PostgreSQL or Redis availability.
